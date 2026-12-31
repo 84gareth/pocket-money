@@ -9,6 +9,9 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <title>Pocket money</title>
+<link rel="apple-touch-icon" sizes="360x360" href="icon-green.png"><link rel="icon" type="image/png" href="icon-green.png">
+<script>/* each page gets its own Home Screen colour, set before anyone can tap Share */
+document.querySelectorAll('link[href="icon-green.png"]').forEach(l=>l.href='icon-'+(/[?&]sam\b/.test(location.search)?'red':/[?&]charlie\b/.test(location.search)?'blue':'green')+'.png')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lilita+One&display=swap" rel="stylesheet">
@@ -271,7 +274,7 @@ body.p{background:#EEF1F8}
 <div id="msg" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION='1.2.0';
+const VERSION='1.2.1';
 const FB={apiKey:"AIzaSyBRPZgESoFpIrDzE50Jiav6hdtLWFOoWWM",authDomain:"project-sam-ae8b8.firebaseapp.com",projectId:"project-sam-ae8b8",storageBucket:"project-sam-ae8b8.firebasestorage.app",messagingSenderId:"314156956561",appId:"1:314156956561:web:be0328726855484be0b830"};
 const KIDS={sam:'Sam',charlie:'Charlie'};
 const JOBS=[
@@ -691,14 +694,13 @@ const spendSheet=q=>sheet(`<h2>${KIDS[q]} spent</h2><label>How much (£)<input n
 const goalSheet=q=>{const m=kidMeta(q);sheet(`<h2>${KIDS[q]}'s target</h2><label>Saving for<input name="g" maxlength="40" autocomplete="off" value="${esc(m.goal)}"></label><label>What it costs (£)<input name="c" inputmode="decimal" autocomplete="off" value="${m.cost?m.cost/100:''}"></label><label>Money he had before this app (£)<input name="s" inputmode="decimal" autocomplete="off" value="${m.start/100}"></label>`,f=>{const c=f.c.trim()?pence(f.c):0,s=f.s.trim()?pence(f.s):0;if(isNaN(c)||isNaN(s))return'Use amounts like 25 or 25.50.';if(f.g.trim()&&!c)return'Add what it costs.';store.setKid(q,{goal:f.g.trim(),cost:c,start:s})})};
 
 /* ---------- start ---------- */
-function homeIcon(){try{const c=document.createElement('canvas');c.width=c.height=180;const g=c.getContext('2d'),q=role==='charlie'?'charlie':'sam',im=new Image();g.fillStyle={sam:'#CC1F2F',charlie:'#1F6FDB'}[role]||'#FFD84A';g.fillRect(0,0,180,180);im.onload=()=>{g.drawImage(im,14,12,152,157);const l=document.createElement('link');l.rel='apple-touch-icon';l.href=c.toDataURL('image/png');document.head.append(l)};im.src='data:image/svg+xml,'+encodeURIComponent(monster(q,0).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="280" height="290" ').replace(/<circle class="lid"[^>]*>/g,''))}catch(e){}}
 function choose(){$('#app').innerHTML=`<main id="pick" class="full"><h1>Whose page?</h1><div class="two">${Object.entries(KIDS).map(([q,n])=>`<button class="${q}" data-r="${q}">${monster(q,0).replace(/aria-label="[^"]*"/,'aria-label="Monster"')}${DEMO?n:''}</button>`).join('')}</div><button class="gu" data-r="grownups">Grown-ups</button></main>`;
  document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{if(DEMO){role=b.dataset.r;route()}else location.search='?'+b.dataset.r})}
 function route(){
  if(!role){choose();return}
 
  if(!S.loaded){$('#app').innerHTML=`<main id="pick" class="full"><div class="mon" style="width:200px">${monster(KIDS[role]?role:'sam',0).replace(/aria-label="[^"]*"/,'aria-label="Monster"')}</div><p>Counting the coins...</p></main>`;return}
- document.title=KIDS[role]?KIDS[role]+"'s jar":'Pocket money';homeIcon();
+ document.title=KIDS[role]?KIDS[role]+"'s jar":'Pocket money';
  KIDS[role]?kidPage():parPage()}
 let first=true;
 changed=()=>{if(first||(role&&!$('#kid')&&!$('#par')&&!$('#pin')&&!$('#deck'))){first=false;route();return}if(KIDS[role])kidDraw();else if(role&&open)parDraw()};
