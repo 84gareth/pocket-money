@@ -180,9 +180,18 @@ h1,h2,.big{font-family:var(--big);font-weight:400;line-height:1}
 @media (orientation:landscape){#fair #ftot{left:66%;right:0;top:30%;font-size:min(17vw,200px)}}
 #fx1{right:calc(var(--sr) + 12px);top:calc(var(--st) + 10px);height:36px;padding:0 14px;border-radius:12px;background:#fff;color:var(--ink);font-size:15px;z-index:6}
 #ftot{left:0;right:0;top:27%;z-index:4;font:400 clamp(100px,23vw,210px)/1 var(--big);color:#FFD84A;-webkit-text-stroke:22px #17133a;paint-order:stroke fill;animation:grow .9s var(--spring);pointer-events:none}
-.pv{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pv button{height:46px;border-radius:15px;background:var(--main);color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;gap:6px}
-.pv svg{width:24px;height:24px}
+.sv{background:#fff;border-radius:22px;padding:11px 15px 13px;display:grid;gap:11px}
+.sv .t{display:flex;align-items:baseline;gap:8px;font-size:14.5px;white-space:nowrap}
+.sv .t b{font:400 20px/1 var(--big);color:var(--main)}
+.sv .t .big{font-size:20px}
+.sv .t .gl{flex:1;display:flex;align-items:center;justify-content:flex-end;gap:5px;color:#3f4563;font-size:16px}
+.sv .gl span{overflow:hidden;text-overflow:ellipsis}.sv .gl svg{width:19px;height:19px;flex:none}
+.bar2{height:20px;border-radius:10px;background:#e1e5f0;display:flex;overflow:hidden;margin-top:6px}
+.bar2 i{display:block;height:100%;background:var(--main);transition:width .6s var(--out)}
+.bar2 .up,.key{background:repeating-linear-gradient(115deg,var(--main) 0 4px,#fff 4px 9px);box-shadow:inset 0 0 0 2.5px var(--main)}
+.bar2 .up{border-radius:0 10px 10px 0}
+.key{display:inline-block;width:20px;height:11px;border-radius:4px;align-self:center}
+.gear{width:44px;height:44px;border-radius:14px;background:#dbe0ee;display:grid;place-items:center}.gear svg{width:25px;height:25px}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 
 /* ---- grown-ups ---- */
@@ -246,10 +255,11 @@ body.p{background:#EEF1F8}
 .mc .bt{display:flex;gap:8px}
 .mc .bt button{flex:1;height:46px;border-radius:14px;background:var(--main);color:#fff}
 .mc .bt button+button{background:#dbe0ee;color:var(--ink)}
+.mc .bt button{font-size:15px;padding:0 12px}
 .mc .sp{flex:1;min-height:0;display:flex;flex-direction:column;gap:4px;font-size:15px}
 .mc .sp div{display:flex;gap:8px;align-items:center;height:34px}
 .mc .sp span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mc .sp button{width:44px;height:34px;border-radius:10px;background:#eef1f8;font-size:13px}
+.mc .sp button{width:52px;height:34px;border-radius:10px;background:#eef1f8;font-size:13px}
 #sheet{position:fixed;inset:0;background:rgba(20,22,45,.6);z-index:40;display:flex;align-items:flex-start;justify-content:center;padding:calc(var(--st) + 40px) 16px}
 #sheet form{background:#fff;border-radius:28px;padding:20px;width:min(420px,100%);display:flex;flex-direction:column;gap:12px}
 #sheet h2{font-size:27px}
@@ -264,7 +274,7 @@ body.p{background:#EEF1F8}
 .ver{text-align:center;font-size:12px;color:#5b6180}
 #demo{position:fixed;right:10px;bottom:6px;z-index:60;display:flex;gap:6px;font-size:13px}
 #demo button{background:#FFD84A;color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:6px 10px}
-@media (max-height:700px){#fsay{min-height:64px;padding:8px 18px;font-size:20px}#fslots span{width:min(12vw,46px);height:min(12vw,46px)}#fbtn{padding:12px 34px;font-size:28px}.pv button{height:40px}#par{gap:8px}.go{min-height:54px}.boy .j{font-size:13px}.boy .j>svg{width:23px;height:23px}}
+@media (max-height:700px){#fsay{min-height:64px;padding:8px 18px;font-size:20px}#fslots span{width:min(12vw,46px);height:min(12vw,46px)}#fbtn{padding:12px 34px;font-size:28px}.sv{padding:8px 13px 9px;gap:7px}.bar2{height:15px;margin-top:4px}.days button{height:54px}.wk button{height:36px}.st{width:30px;height:30px}#par{gap:8px}.go{min-height:54px}.boy .j{font-size:13px}.boy .j>svg{width:23px;height:23px}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -274,7 +284,7 @@ body.p{background:#EEF1F8}
 <div id="msg" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION='1.2.1';
+const VERSION='1.3.0';
 const FB={apiKey:"AIzaSyBRPZgESoFpIrDzE50Jiav6hdtLWFOoWWM",authDomain:"project-sam-ae8b8.firebaseapp.com",projectId:"project-sam-ae8b8",storageBucket:"project-sam-ae8b8.firebasestorage.app",messagingSenderId:"314156956561",appId:"1:314156956561:web:be0328726855484be0b830"};
 const KIDS={sam:'Sam',charlie:'Charlie'};
 const JOBS=[
@@ -346,6 +356,7 @@ function demoStore(){
   setDay(k,kid,job,v){const o=load();((o.days[k]??={})[kid]??={})[job]=v;save(o)},
   setKid(kid,m){const o=load();o.meta[kid]=m;save(o)},
   spend(x){const o=load();x.id=String(Math.random());o.spends.push(x);save(o)},
+  respend(id,x){const o=load();Object.assign(o.spends.find(s=>s.id===id),x);save(o)},
   unspend(id){const o=load();o.spends=o.spends.filter(s=>s.id!==id);save(o)},
   reveal(kid,wk){const o=load();o.reveals[kid+'_'+wk]=1;save(o)}};
 }
@@ -397,6 +408,7 @@ function fireStore(){
   setDay(k,kid,job,v){F.setDoc(F.doc(db,'pocketDays',k),{[kid]:{[job]:v}},{merge:true}).catch(bad)},
   setKid(kid,m){F.setDoc(F.doc(db,'pocketMeta','settings'),{[kid]:m},{merge:true}).catch(bad)},
   spend(x){F.addDoc(F.collection(db,'pocketSpends'),x).catch(bad)},
+  respend(id,x){F.setDoc(F.doc(db,'pocketSpends',id),x,{merge:true}).catch(bad)},
   unspend(id){F.deleteDoc(F.doc(db,'pocketSpends',id)).catch(bad)},
   reveal(kid,wk){F.setDoc(F.doc(db,'pocketReveals',kid+'_'+wk),{at:F.serverTimestamp()}).catch(bad)}};
 }
@@ -637,16 +649,21 @@ function pinPage(){
 const val=(k,kid,j)=>S.days[k]?.[kid]?.[j]||'';
 const filled=k=>Object.keys(KIDS).reduce((a,q)=>a+JOBS.filter(j=>val(k,q,j.id)).length,0);
 const dayName=k=>k===today()?'today':k===add(today(),-1)?'yesterday':DAYN[idx(k)];
+const GEAR='<svg viewBox="0 0 24 24" fill="none" stroke="#1E2340" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900l2.100 2.100M17 17l2.100 2.100M19.100 4.900L17 7M7 17l-2.100 2.100"/></svg>',sp0={};
+/* solid = in the jar now; striped = on track this week, plus any finished week he hasn't opened yet */
+function savings(q){const m=kidMeta(q),b=Math.max(0,balance(q)),w=mon(today()),soon=[...new Set([...weeksOf(q),w])].filter(k=>k<=w&&!shown(q,k)).reduce((a,k)=>a+weekPence(q,k),0),top=m.cost||Math.max(2000,b+soon),
+ a=Math.min(100,b/top*100),e=Math.min(100-a,soon/top*100);
+ return`<div class="${q}"><div class="t"><b>${KIDS[q]}</b><span class="big" data-b="${q}">${gbp(b)}</span><span class="key" aria-hidden="true"></span><span data-s="${q}">+${gbp(soon)} on track</span><span class="gl">${m.goal&&m.cost?`${I.aim}${gbp(m.cost)}`:'No target set'}</span></div><div class="bar2" role="img" aria-label="${KIDS[q]} has ${gbp(b)} and is on track for ${gbp(soon)} more${m.cost?', out of '+gbp(m.cost):''}"><i style="width:${a}%"></i>${soon?`<i class="up" style="width:${e}%"></i>`:''}</div></div>`}
 function parDraw(){
  if(!open||busy||$('#deck')||$('#sheet'))return;
  const w=mon(sel),td=today(),n=filled(sel);
- $('#app').innerHTML=`<main id="par" class="full"><header><h1>Pocket money</h1><button class="tab" data-p="day" aria-pressed="${pv==='day'}">Jobs</button><button class="tab" data-p="money" aria-pressed="${pv==='money'}">Money</button></header>${pv==='day'?`
+ $('#app').innerHTML=`<main id="par" class="full"><header><h1>${pv==='day'?'Pocket money':'Settings'}</h1>${pv==='day'?`<button class="gear" data-p="set" aria-label="Settings">${GEAR}</button>`:'<button class="tab" data-p="day" aria-pressed="true">Done</button>'}</header>${pv==='day'?`
+ <section class="sv" aria-label="Savings">${Object.keys(KIDS).map(savings).join('')}</section>
  <div class="wk"><button id="pw" aria-label="Previous week">&#8249;</button><span>${w===mon(td)?'This week':w===add(mon(td),-7)?'Last week':'Week of '+nice(w)}</span><button id="nx" aria-label="Next week" ${w>=mon(td)?'disabled':''}>&#8250;</button></div>
  <div class="days">${DAYN.map((d,i)=>{const k=add(w,i);return`<button data-d="${k}" aria-pressed="${k===sel}" ${k>td?'disabled':''} aria-label="${d} ${nice(k)}, ${filled(k)} of 12 filled in"><span>${d.slice(0,3)}</span><b>${unkey(k).getDate()}</b><i style="width:${filled(k)/12*100}%"></i></button>`}).join('')}</div>
  <div class="boys">${Object.entries(KIDS).map(([q,nm])=>`<section class="boy ${q}"><h2>${nm}<span aria-label="${shown(q,w)?'paid':'on track for'} ${gbp(weekPence(q,w))}">${gbp(weekPence(q,w))}</span></h2>${JOBS.map(j=>{const v=val(sel,q,j.id);return`<button class="j" data-q="${q}" data-j="${j.id}" aria-label="${nm}, ${j.n}: ${{y:'did it',n:j.once?'not today':"didn't",x:'not asked'}[v]||'not filled in'}">${ICON[j.id]}<span>${j.n.replace('/','/<wbr>')}</span><i class="st ${j.once&&v==='n'?'x':v}">${v?I[j.once&&v==='n'?'x':v]:''}</i></button>`}).join('')}</section>`).join('')}</div>
- <div class="pv">${Object.entries(KIDS).map(([q,nm])=>`<button class="${q}" data-pv="${q}">${I.star}Preview ${nm}</button>`).join('')}</div>
  <button class="go ${n===12?'done':''}" id="run">${n===12?`${cap(dayName(sel))} is done. Go through it again`:n?`Finish ${dayName(sel)}: ${12-n} left`:`Fill in ${dayName(sel)}`}</button>`:`
- <div class="mon2">${Object.entries(KIDS).map(([q,nm])=>{const m=kidMeta(q),b=balance(q),sp=S.spends.filter(s=>s.kid===q).sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,3);return`<section class="mc ${q}"><div class="l1"><h2>${nm}</h2><span class="big">${gbp(b)}</span></div><div class="tg">${I.aim}${m.goal&&m.cost?`${esc(m.goal)}: ${b>=m.cost?'reached':gbp(m.cost-b)+' to go of '+gbp(m.cost)}`:'No savings target yet'}</div><div class="gb"><i style="width:${m.cost?Math.max(0,Math.min(100,b/m.cost*100)):0}%"></i></div><div class="bt"><button data-sp="${q}">Log spending</button><button data-tg="${q}">Target and total</button></div><div class="sp">${sp.map(s=>`<div><span>${nice(s.day)}: ${esc(s.what)}</span><b>${gbp(s.p)}</b><button data-un="${esc(s.id)}">Undo</button></div>`).join('')}</div></section>`}).join('')}</div>`}
+ <div class="mon2">${Object.entries(KIDS).map(([q,nm])=>{const m=kidMeta(q),b=balance(q),sp=S.spends.filter(s=>s.kid===q).sort((a,b)=>(b.at||0)-(a.at||0)).slice((sp0[q]||0)*3);const more=sp.length>3;return`<section class="mc ${q}"><div class="l1"><h2>${nm}</h2><span class="big">${gbp(b)}</span></div><div class="tg">${I.aim}${m.goal&&m.cost?`${esc(m.goal)}: ${b>=m.cost?'reached':gbp(m.cost-b)+' to go of '+gbp(m.cost)}`:'No savings target yet'}</div><div class="gb"><i style="width:${m.cost?Math.max(0,Math.min(100,b/m.cost*100)):0}%"></i></div><div class="bt"><button data-sp="${q}">Log spending</button><button data-tg="${q}">Savings target</button><button data-pv="${q}">Preview awards</button></div><div class="sp">${sp.slice(0,3).map(s=>`<div><span>${nice(s.day)}: ${esc(s.what)}</span><b>${gbp(s.p)}</b><button data-ed="${esc(s.id)}">Edit</button></div>`).join('')||'<p style="color:#4a5070">Nothing spent yet</p>'}${more||sp0[q]?`<button class="lnk" data-mo="${q}" style="width:100%;height:auto;background:none;padding:2px">${more?'Older spends':'Back to newest'}</button>`:''}</div></section>`}).join('')}</div>`}
  <div class="ver">v${VERSION}</div></main>`;
  document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{pv=b.dataset.p;parDraw()});
  if(pv==='day'){
@@ -654,11 +671,12 @@ function parDraw(){
   document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{sel=b.dataset.d;parDraw()});
   document.querySelectorAll('.j').forEach(b=>b.onclick=()=>{const{q,j}=b.dataset,o=j==='food'?['','y','x']:['','y','n','x'],v=val(sel,q,j);store.setDay(sel,q,j,o[(o.indexOf(v)+1)%o.length]);N.tap()});
   $('#run').onclick=()=>deck(sel);
-  document.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>fair(b.dataset.pv,w,'preview'));
  }else{
   document.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>spendSheet(b.dataset.sp));
   document.querySelectorAll('[data-tg]').forEach(b=>b.onclick=()=>goalSheet(b.dataset.tg));
-  document.querySelectorAll('[data-un]').forEach(b=>b.onclick=()=>{if(b.dataset.sure)store.unspend(b.dataset.un);else{b.dataset.sure=1;b.textContent='Sure?';setTimeout(()=>{delete b.dataset.sure;b.textContent='Undo'},2500)}});
+  document.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>fair(b.dataset.pv,mon(td),'preview'));
+  document.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{const x=S.spends.find(s=>s.id===b.dataset.ed);if(x)spendSheet(x.kid,x)});
+  document.querySelectorAll('[data-mo]').forEach(b=>b.onclick=()=>{const q=b.dataset.mo,n=S.spends.filter(s=>s.kid===q).length,p=(sp0[q]||0)+1;sp0[q]=p*3<n?p:0;parDraw()});
  }}
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 function deck(k){
@@ -690,7 +708,8 @@ function sheet(h,done){const o=document.createElement('div');o.id='sheet';o.inne
  const shut=()=>{o.remove();parDraw()};$('#cx').onclick=shut;o.onclick=e=>{if(e.target===o)shut()};
  o.firstChild.onsubmit=e=>{e.preventDefault();const bad=done(Object.fromEntries(new FormData(e.target)));if(bad){$('#ferr').textContent=bad;$('#ferr').hidden=false}else shut()};o.querySelector('input').focus()}
 const pence=t=>{t=String(t).replace(/[£,\s]/g,'');return /^\d+(\.\d{1,2})?$/.test(t)?Math.round(parseFloat(t)*100):NaN};
-const spendSheet=q=>sheet(`<h2>${KIDS[q]} spent</h2><label>How much (£)<input name="p" inputmode="decimal" autocomplete="off" placeholder="2.50"></label><label>What on<input name="w" maxlength="60" autocomplete="off" placeholder="Football cards"></label><label>When<input name="d" type="date" value="${today()}" max="${today()}"></label>`,f=>{const p=pence(f.p);if(!(p>0))return'Type an amount, such as 2.50.';if(!f.w.trim())return'Type what it was spent on.';if(p>balance(q))return`${KIDS[q]} only has ${gbp(balance(q))}.`;store.spend({kid:q,p,what:f.w.trim(),day:f.d||today(),at:Date.now()})});
+const spendSheet=(q,x)=>{sheet(`<h2>${x?`Edit ${KIDS[q]}'s spend`:`${KIDS[q]} spent`}</h2><label>How much (£)<input name="p" inputmode="decimal" autocomplete="off" placeholder="2.50" value="${x?x.p/100:''}"></label><label>What on<input name="w" maxlength="60" autocomplete="off" placeholder="Football cards" value="${esc(x?.what)}"></label><label>When<input name="d" type="date" value="${x?.day||today()}" max="${today()}"></label>${x?'<button type="button" class="lnk" id="del" style="color:#B3202F">Delete this spend</button>':''}`,f=>{const p=pence(f.p),has=balance(q)+(x?.p||0);if(!(p>0))return'Type an amount, such as 2.50.';if(!f.w.trim())return'Type what it was spent on.';if(p>has)return`${KIDS[q]} only has ${gbp(has)}.`;const v={p,what:f.w.trim(),day:f.d||today()};x?store.respend(x.id,v):store.spend({kid:q,...v,at:Date.now()})});
+ if(x)$('#del').onclick=e=>{const b=e.target;if(b.dataset.sure){store.unspend(x.id);$('#cx').click()}else{b.dataset.sure=1;b.textContent='Tap again to delete'}}};
 const goalSheet=q=>{const m=kidMeta(q);sheet(`<h2>${KIDS[q]}'s target</h2><label>Saving for<input name="g" maxlength="40" autocomplete="off" value="${esc(m.goal)}"></label><label>What it costs (£)<input name="c" inputmode="decimal" autocomplete="off" value="${m.cost?m.cost/100:''}"></label><label>Money he had before this app (£)<input name="s" inputmode="decimal" autocomplete="off" value="${m.start/100}"></label>`,f=>{const c=f.c.trim()?pence(f.c):0,s=f.s.trim()?pence(f.s):0;if(isNaN(c)||isNaN(s))return'Use amounts like 25 or 25.50.';if(f.g.trim()&&!c)return'Add what it costs.';store.setKid(q,{goal:f.g.trim(),cost:c,start:s})})};
 
 /* ---------- start ---------- */
